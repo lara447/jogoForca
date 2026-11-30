@@ -37,11 +37,11 @@ function iniciarJogo() {
 
   textoDica.textContent = sorteio.dica;
   mensagemEl.textContent = '';
-  mensagemEl.style.color = '#e4e6eb';
+  mensagemEl.classList.remove('vitoria', 'derrota');
 
   partesBoneco.forEach((parte) => {
-    parte.style.display = 'none';
-});
+    parte.classList.remove('visivel');
+  });
 
   atualizarPalavraNaTela();
   gerarTeclado();
@@ -55,7 +55,7 @@ function atualizarPalavraNaTela() {
     span.classList.add('letra-box');
 
     if (caractere === ' ') {
-      span.style.borderBottom = 'none';
+      span.classList.add('espaco');
     } else if (estadoJogo.letrasCorretas.includes(caractere)) {
       span.textContent = caractere;
      }
@@ -92,7 +92,7 @@ function verificarLetra(letra, botao) {
   } else {
     botao.classList.add('errada');
     if (estadoJogo.erros < partesBoneco.length) {
-      partesBoneco[estadoJogo.erros].style.display = 'block';
+      partesBoneco[estadoJogo.erros].classList.add('visivel');
     }
     estadoJogo.erros++;
     checarDerrota();
@@ -107,7 +107,7 @@ function checarVitoria() {
     estadoJogo.vitorias++;
     vitoriasEl.textContent = estadoJogo.vitorias;
     mensagemEl.textContent = 'Parabéns! Você venceu!';
-    mensagemEl.style.color = '#4ade80';
+    mensagemEl.classList.add('vitoria');
     finalizarJogo();
   }
 }
@@ -117,7 +117,7 @@ function checarDerrota() {
     estadoJogo.derrotas++;
     derrotasEl.textContent = estadoJogo.derrotas;
     mensagemEl.textContent = `Fim de jogo! A palavra era: ${estadoJogo.palavraAtual}`;
-    mensagemEl.style.color = '#ff595e';
+    mensagemEl.classList.add('derrota');
     finalizarJogo();
   }
 }

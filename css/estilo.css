@@ -70,6 +70,10 @@ h1{
   stroke: #ff595e;
 }
 
+.parte-boneco.visivel {
+  display: block;
+}
+
 .palavra-secreta {
   display: flex;
   justify-content: center;
@@ -90,11 +94,23 @@ h1{
   justify-content: center;
 }
 
+.letra-box.espaco {
+  border-bottom: none;
+}
+
 .mensagem{
   min-height: 24px;
   font-weight: bold;
   margin-bottom: 15px;
   font-size: 1.05rem;
+}
+
+.mensagem.vitoria {
+  color: #4ade80;
+}
+
+.mensagem.derrota {
+  color: #ff595e;
 }
 
 .teclado {
