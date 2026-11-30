@@ -13,4 +13,4 @@ Jogo da Forca desenvolvido em HTML, CSS e JavaScript puro como trabalho prático
 [Acessar Jogo da Forca no GitHub Pages](https://lara447.github.io/jogoForca/)
 
 ## Declaração de uso de IA
-Desenvolvi o código HTML, CSS e JavaScript do jogo por conta própria e utilizei o Gemini como consulta pontual para tirar dúvidas sobre como ocultar e exibir as partes do boneco no SVG, capturar as teclas pelo evento `keydown` e corrigir caminhos de arquivos e contraste no CSS.
+Desenvolvi a estrutura e a lógica do código HTML, CSS e JavaScript do jogo por conta própria e utilizei o Gemini como consulta pontual para tirar dúvidas na lógica do JavaScript (como validação das letras, controle de estado da partida e captura do evento `keydown`), além de orientações sobre como ocultar e exibir as partes do boneco no SVG e ajustes de contraste no CSS.
