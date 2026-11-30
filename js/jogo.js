@@ -74,21 +74,6 @@ function gerarTeclado() {
     botao.textContent = letra;
     botao.classList.add('tecla');
     botao.dataset.letra = letra;
-    tecladoEl.appendChild(botao);
-  });
-}
-
-iniciarJogo();
-function gerarTeclado() {
-  tecladoEl.innerHTML = '';
-  const alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-
-  alfabeto.forEach((letra) => {
-    const botao = document.createElement('button');
-    botao.type = 'button';
-    botao.textContent = letra;
-    botao.classList.add('tecla');
-    botao.dataset.letra = letra;
     botao.addEventListener('click', () => verificarLetra(letra, botao));
     tecladoEl.appendChild(botao);
   });
@@ -145,6 +130,8 @@ function finalizarJogo() {
 }
 
 document.addEventListener('keydown', (evento) => {
+  if (evento.ctrlKey || evento.altKey || evento.metaKey) return;
+
   const letra = evento.key.toUpperCase();
   if (/^[A-Z]$/.test(letra) && !estadoJogo.encerrado) {
     const botao = document.querySelector(`.tecla[data-letra="${letra}"]`);
@@ -153,4 +140,6 @@ document.addEventListener('keydown', (evento) => {
 });
 
 btnReiniciar.addEventListener('click', iniciarJogo);
+
+iniciarJogo();
 
