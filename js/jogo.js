@@ -26,3 +26,56 @@ const vitoriasEl = document.getElementById('vitorias');
 const derrotasEl = document.getElementById('derrotas');
 const partesBoneco = document.querySelectorAll('.parte-boneco');
 const btnReiniciar = document.getElementById('btn-reiniciar');
+
+
+function iniciarJogo() {
+  const sorteio = bancoPalavras[Math.floor(Math.random() * bancoPalavras.length)];
+  estadoJogo.palavraAtual = sorteio.palavra;
+  estadoJogo.letrasCorretas = [];
+  estadoJogo.erros = 0;
+  estadoJogo.encerrado = false;
+
+  textoDica.textContent = sorteio.dica;
+  mensagemEl.textContent = '';
+  mensagemEl.style.color = '#e4e6eb';
+
+  partesBoneco.forEach((parte) => {
+    parte.style.display = 'none';
+  });
+
+  atualizarPalavraNaTela();
+  gerarTeclado();
+}
+
+function atualizarPalavraNaTela() {
+  palavraSecretaEl.innerHTML = '';
+
+  estadoJogo.palavraAtual.split('').forEach((caractere) => {
+    const span = document.createElement('span');
+    span.classList.add('letra-box');
+
+    if (caractere === ' ') {
+      span.style.borderBottom = 'none';
+    } else if (estadoJogo.letrasCorretas.includes(caractere)) {
+      span.textContent = caractere;
+    }
+
+    palavraSecretaEl.appendChild(span);
+  });
+}
+
+function gerarTeclado() {
+  tecladoEl.innerHTML = '';
+  const alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  alfabeto.forEach((letra) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.textContent = letra;
+    botao.classList.add('tecla');
+    botao.dataset.letra = letra;
+    tecladoEl.appendChild(botao);
+  });
+}
+
+iniciarJogo();
