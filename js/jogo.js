@@ -41,7 +41,7 @@ function iniciarJogo() {
 
   partesBoneco.forEach((parte) => {
     parte.style.display = 'none';
-  });
+});
 
   atualizarPalavraNaTela();
   gerarTeclado();
@@ -58,8 +58,8 @@ function atualizarPalavraNaTela() {
       span.style.borderBottom = 'none';
     } else if (estadoJogo.letrasCorretas.includes(caractere)) {
       span.textContent = caractere;
-    }
-
+     }
+  
     palavraSecretaEl.appendChild(span);
   });
 }
@@ -79,7 +79,6 @@ function gerarTeclado() {
 }
 
 iniciarJogo();
-
 function gerarTeclado() {
   tecladoEl.innerHTML = '';
   const alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -154,3 +153,4 @@ document.addEventListener('keydown', (evento) => {
 });
 
 btnReiniciar.addEventListener('click', iniciarJogo);
+
