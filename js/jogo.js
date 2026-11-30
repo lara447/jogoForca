@@ -114,3 +114,43 @@ function verificarLetra(letra, botao) {
     checarDerrota();
   }
 }
+
+function checarVitoria() {
+  const letrasUnicas = [...new Set(estadoJogo.palavraAtual.replace(/ /g, '').split(''))];
+  const venceu = letrasUnicas.every((letra) => estadoJogo.letrasCorretas.includes(letra));
+
+  if (venceu) {
+    estadoJogo.vitorias++;
+    vitoriasEl.textContent = estadoJogo.vitorias;
+    mensagemEl.textContent = 'Parabéns! Você venceu!';
+    mensagemEl.style.color = '#4ade80';
+    finalizarJogo();
+  }
+}
+
+function checarDerrota() {
+  if (estadoJogo.erros >= partesBoneco.length) {
+    estadoJogo.derrotas++;
+    derrotasEl.textContent = estadoJogo.derrotas;
+    mensagemEl.textContent = `Fim de jogo! A palavra era: ${estadoJogo.palavraAtual}`;
+    mensagemEl.style.color = '#ff595e';
+    finalizarJogo();
+  }
+}
+
+function finalizarJogo() {
+  estadoJogo.encerrado = true;
+  document.querySelectorAll('.tecla').forEach((btn) => {
+    btn.disabled = true;
+  });
+}
+
+document.addEventListener('keydown', (evento) => {
+  const letra = evento.key.toUpperCase();
+  if (/^[A-Z]$/.test(letra) && !estadoJogo.encerrado) {
+    const botao = document.querySelector(`.tecla[data-letra="${letra}"]`);
+    if (botao) verificarLetra(letra, botao);
+  }
+});
+
+btnReiniciar.addEventListener('click', iniciarJogo);
