@@ -79,3 +79,38 @@ function gerarTeclado() {
 }
 
 iniciarJogo();
+
+function gerarTeclado() {
+  tecladoEl.innerHTML = '';
+  const alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  alfabeto.forEach((letra) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.textContent = letra;
+    botao.classList.add('tecla');
+    botao.dataset.letra = letra;
+    botao.addEventListener('click', () => verificarLetra(letra, botao));
+    tecladoEl.appendChild(botao);
+  });
+}
+
+function verificarLetra(letra, botao) {
+  if (estadoJogo.encerrado || botao.disabled) return;
+
+  botao.disabled = true;
+
+  if (estadoJogo.palavraAtual.includes(letra)) {
+    botao.classList.add('certa');
+    estadoJogo.letrasCorretas.push(letra);
+    atualizarPalavraNaTela();
+    checarVitoria();
+  } else {
+    botao.classList.add('errada');
+    if (estadoJogo.erros < partesBoneco.length) {
+      partesBoneco[estadoJogo.erros].style.display = 'block';
+    }
+    estadoJogo.erros++;
+    checarDerrota();
+  }
+}
