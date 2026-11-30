@@ -69,3 +69,90 @@ h1{
   display: none;
   stroke: #ff595e;
 }
+
+.palavra-secreta {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.letra-box {
+  width: 34px;
+  height: 42px;
+  border-bottom: 3px solid #4ea8de;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mensagem{
+  min-height: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-size: 1.05rem;
+}
+
+.teclado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tecla {
+  width: 38px;
+  height: 40px;
+  background-color: #3a3b3c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tecla:hover:not(:disabled) {
+  background-color: #4e4f50;
+}
+
+.tecla:focus-visible,
+.btn-reiniciar:focus-visible {
+  outline: 3px solid #ffcb05;
+  outline-offset: 2px;
+}
+.tecla:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.tecla.certa {
+  background-color: #1e7e34;
+  color: #ffffff;
+}
+
+.tecla.errada {
+  background-color: #c82333;
+  color: #ffffff;
+}
+
+.btn-reiniciar{
+  padding: 10px 20px;
+  background-color: #4ea8de;
+  color: #18191a;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-reiniciar:hover {
+  background-color: #3a8fc2;
+}
