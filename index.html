@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Forca</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Jogo da Forca</h1>
+    <p class="instrucoes">
+      Descubra a palavra secreta clicando nas letras ou usando o teclado. Você tem 6 tentativas antes que o boneco se complete.
+    </p>
+
+    <div class="placar">
+      <span>Vitórias: <strong id="vitorias">0</strong></span>
+      <span>Derrotas: <strong id="derrotas">0</strong></span>
+    </div>
+
+    <p class="dica">Dica: <strong id="texto-dica"></strong></p>
+
+    <svg height="220" width="200" class="forca-svg" role="img" aria-label="Desenho da forca">
+      <line x1="20" y1="200" x2="100" y2="200" />
+      <line x1="60" y1="200" x2="60" y2="20" />
+      <line x1="60" y1="20" x2="140" y2="20" />
+      <line x1="140" y1="20" x2="140" y2="50" />
+
+      <circle cx="140" cy="70" r="20" class="parte-boneco" />
+      <line x1="140" y1="90" x2="140" y2="140" class="parte-boneco" />
+      <line x1="140" y1="105" x2="115" y2="130" class="parte-boneco" />
+      <line x1="140" y1="105" x2="165" y2="130" class="parte-boneco" />
+      <line x1="140" y1="140" x2="120" y2="175" class="parte-boneco" />
+      <line x1="140" y1="140" x2="160" y2="175" class="parte-boneco" />
+    </svg>
+
+    <div class="palavra-secreta" id="palavra-secreta"></div>
+    <p class="mensagem" id="mensagem" aria-live="polite"></p>
+    <div class="teclado" id="teclado"></div>
+
+    <button type="button" id="btn-reiniciar" class="btn-reiniciar">Nova Palavra</button>
+  </main>
+
+  <script src="js/jogo.js"></script>
+</body>
+</html>
